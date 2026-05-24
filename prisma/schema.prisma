@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model CostRecord {
+  id            Int      @id @default(autoincrement())
+  date          String   // Format YYYY-MM-DD
+  department    String
+  module        String
+  tag           String
+  service       String
+  allocatedCost Float
+  createdAt     DateTime @default(now())
+
+  @@index([date])
+  @@index([department, module])
+}
+
+model SyncLog {
+  id          Int      @id @default(autoincrement())
+  syncDate    DateTime @default(now())
+  status      String
+  recordsRows Int
+}
